@@ -20,7 +20,6 @@ This document contains a list of maintainers in this repo. See [opensearch-proje
 | Riya Saxena            | [riysaxen-amzn](https://github.com/riysaxen-amzn) | Amazon  |
 | Sai Vikhyath           | [vikhy-aws](https://github.com/vikhy-aws)     | Amazon      |
 | Manaswini Ragamouni    | [manaswini1920](https://github.com/manaswini1920) | Amazon  |
-| Nishtha Mehrotra             | [nishtham-amazon](https://github.com/nishtham-amazon) | Amazon |
 | Kash Kondaka          | [KashKondaka](https://github.com/KashKondaka) | Amazon      |
 
 ## Emeritus
@@ -31,3 +30,4 @@ This document contains a list of maintainers in this repo. See [opensearch-proje
 | Joshua Li              | [joshuali925](https://github.com/joshuali925) | Amazon      |
 | Subhobrata Dey         | [sbcd90](https://github.com/sbcd90)           | Amazon      |
 | Praveen Sameneni       | [praveensameneni](https://github.com/praveensameneni)| Amazon |
+| Nishtha Mehrotra | [nishtham-amazon](https://github.com/nishtham-amazon) | Amazon |
