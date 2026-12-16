@@ -129,7 +129,7 @@ cwm ---> hook: submit message
 
 ses --> re : receive\nemail
 hook --> re: receive \n message
-sns --> re: recieve\nnotification
+sns --> re: receive\nnotification
 
 
 rectangle "Legend" {
