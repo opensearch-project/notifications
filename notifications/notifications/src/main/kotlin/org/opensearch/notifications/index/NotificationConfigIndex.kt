@@ -50,7 +50,6 @@ import org.opensearch.remote.metadata.client.PutDataObjectRequest
 import org.opensearch.remote.metadata.client.SdkClient
 import org.opensearch.remote.metadata.client.SearchDataObjectRequest
 import org.opensearch.remote.metadata.client.suspendUntilTimeout
-import org.opensearch.script.Script
 import org.opensearch.search.SearchHit
 import org.opensearch.search.builder.SearchSourceBuilder
 import org.opensearch.search.sort.SortOrder
@@ -254,6 +253,15 @@ internal object NotificationConfigIndex : ConfigOperations {
     }
 
     /**
+     * Matches configs shared with any of the given backend roles, plus public configs (those with no access list).
+     */
+    internal fun accessFilterQuery(access: List<String>): BoolQueryBuilder {
+        return BoolQueryBuilder()
+            .should(QueryBuilders.termsQuery("$METADATA_TAG.$ACCESS_LIST_TAG", access))
+            .should(QueryBuilders.boolQuery().mustNot(QueryBuilders.existsQuery("$METADATA_TAG.$ACCESS_LIST_TAG")))
+    }
+
+    /**
      * {@inheritDoc}
      */
     override suspend fun getAllNotificationConfigs(
@@ -268,13 +276,7 @@ internal object NotificationConfigIndex : ConfigOperations {
             .from(request.fromIndex)
         val query = QueryBuilders.boolQuery()
         if (access.isNotEmpty()) {
-            // We consider empty access documents public, so will fetch them as well
-            val filterQuery = BoolQueryBuilder().should(
-                QueryBuilders.termsQuery("$METADATA_TAG.$ACCESS_LIST_TAG", access)
-            ).should(
-                QueryBuilders.scriptQuery(Script("doc['$METADATA_TAG.$ACCESS_LIST_TAG'] == []"))
-            )
-            query.filter(filterQuery)
+            query.filter(accessFilterQuery(access))
         }
         ConfigQueryHelper.addQueryFilters(query, request.filterParams)
         sourceBuilder.query(query)
